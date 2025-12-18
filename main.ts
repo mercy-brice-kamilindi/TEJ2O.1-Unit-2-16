@@ -5,27 +5,38 @@
  * This program using radio feature
 */
 
-let distanceOfObject: number = 0
+// variables
+let distanceToObject: number = 0                                                                                                                                                                                                                                                                                                                                                        
 
-// cleanse
-radio.setGroup(39)
-basic.clearScreen()
+// setup
+radio.setGroup(247)
 basic.showIcon(IconNames.Happy)
 
-// grab distance
+// receive
+radio.onReceivedString(function (receivedString) {
+    basic.clearScreen()
+    basic.showString(receivedString)
+    basic.showIcon(IconNames.Happy)
+})
+
+// loop
 while (true) {
-    distanceOfObject = sonar.ping(
-        DigitalPin.P12,
+    distanceToObject = sonar.ping(
         DigitalPin.P13,
+        DigitalPin.P14,
         PingUnit.Centimeters
     )
-    if (distanceOfObject < 10){
 
-        radio.sendString("Too Close")
-    }
-    radio.onReceivedString(function(receivedString: string) {
+    // if distance is less than 10
+    if (distanceToObject < 10) {
         basic.clearScreen()
-        basic.showString(receivedString)
-        basic.showIcon(IconNames.Happy)   
-    })
+        basic.showNumber(distanceToObject)
+        radio.sendString("Too close")
+        basic.pause(1000)
+    } else {
+        basic.clearScreen()
+        basic.showNumber(distanceToObject)
+        radio.sendString("")
+        basic.pause(1000)
+    }
 }
